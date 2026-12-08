@@ -124,7 +124,7 @@ export const products: Product[] = [
     category: "paves",
     dimensions: "24 × 12 cm",
     tolerance: "± 1 mm",
-    thickness: ["6 cm", "8 cm"],
+    thickness: ["6 cm", "8 cm"] as const,
     pallet: "12 m² / palette",
   },
   {
@@ -133,7 +133,7 @@ export const products: Product[] = [
     category: "paves",
     dimensions: "19 × 9 cm",
     tolerance: "± 1 mm",
-    thickness: ["6 cm", "8 cm"],
+    thickness: ["6 cm", "8 cm"] as const,
     pallet: "15 m² / palette",
     files: "15 filets",
   },
@@ -143,7 +143,7 @@ export const products: Product[] = [
     category: "paves",
     dimensions: "19 × 16 cm",
     tolerance: "± 1 mm",
-    thickness: ["6 cm", "8 cm"],
+    thickness: ["6 cm", "8 cm"] as const,
   },
 ];
 

@@ -10,33 +10,133 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as EntrepriseRouteImport } from './routes/entreprise'
+import { Route as GalerieRouteImport } from './routes/galerie'
+import { Route as ProduitsRouteImport } from './routes/produits'
+import { Route as ProduitsIndexRouteImport } from './routes/produits.index'
+import { Route as ProduitsCategorieRouteImport } from './routes/produits.$categorie'
+import { Route as ProduitsCategorieIndexRouteImport } from './routes/produits.$categorie.index'
+import { Route as ProduitsCategorieSlugRouteImport } from './routes/produits.$categorie.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EntrepriseRoute = EntrepriseRouteImport.update({
+  id: '/entreprise',
+  path: '/entreprise',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GalerieRoute = GalerieRouteImport.update({
+  id: '/galerie',
+  path: '/galerie',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProduitsRoute = ProduitsRouteImport.update({
+  id: '/produits',
+  path: '/produits',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProduitsIndexRoute = ProduitsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ProduitsRoute,
+} as any)
+const ProduitsCategorieRoute = ProduitsCategorieRouteImport.update({
+  id: '/$categorie',
+  path: '/$categorie',
+  getParentRoute: () => ProduitsRoute,
+} as any)
+const ProduitsCategorieIndexRoute = ProduitsCategorieIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ProduitsCategorieRoute,
+} as any)
+const ProduitsCategorieSlugRoute = ProduitsCategorieSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => ProduitsCategorieRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
+  '/entreprise': typeof EntrepriseRoute
+  '/galerie': typeof GalerieRoute
+  '/produits': typeof ProduitsRouteWithChildren
+  '/produits/$categorie': typeof ProduitsCategorieRouteWithChildren
+  '/produits/': typeof ProduitsIndexRoute
+  '/produits/$categorie/$slug': typeof ProduitsCategorieSlugRoute
+  '/produits/$categorie/': typeof ProduitsCategorieIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
+  '/entreprise': typeof EntrepriseRoute
+  '/galerie': typeof GalerieRoute
+  '/produits': typeof ProduitsIndexRoute
+  '/produits/$categorie/$slug': typeof ProduitsCategorieSlugRoute
+  '/produits/$categorie': typeof ProduitsCategorieIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
+  '/entreprise': typeof EntrepriseRoute
+  '/galerie': typeof GalerieRoute
+  '/produits': typeof ProduitsRouteWithChildren
+  '/produits/$categorie': typeof ProduitsCategorieRouteWithChildren
+  '/produits/': typeof ProduitsIndexRoute
+  '/produits/$categorie/$slug': typeof ProduitsCategorieSlugRoute
+  '/produits/$categorie/': typeof ProduitsCategorieIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/contact'
+    | '/entreprise'
+    | '/galerie'
+    | '/produits'
+    | '/produits/$categorie'
+    | '/produits/'
+    | '/produits/$categorie/$slug'
+    | '/produits/$categorie/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/contact'
+    | '/entreprise'
+    | '/galerie'
+    | '/produits'
+    | '/produits/$categorie/$slug'
+    | '/produits/$categorie'
+  id:
+    | '__root__'
+    | '/'
+    | '/contact'
+    | '/entreprise'
+    | '/galerie'
+    | '/produits'
+    | '/produits/$categorie'
+    | '/produits/'
+    | '/produits/$categorie/$slug'
+    | '/produits/$categorie/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ContactRoute: typeof ContactRoute
+  EntrepriseRoute: typeof EntrepriseRoute
+  GalerieRoute: typeof GalerieRoute
+  ProduitsRoute: typeof ProduitsRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +148,98 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/entreprise': {
+      id: '/entreprise'
+      path: '/entreprise'
+      fullPath: '/entreprise'
+      preLoaderRoute: typeof EntrepriseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/galerie': {
+      id: '/galerie'
+      path: '/galerie'
+      fullPath: '/galerie'
+      preLoaderRoute: typeof GalerieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/produits': {
+      id: '/produits'
+      path: '/produits'
+      fullPath: '/produits'
+      preLoaderRoute: typeof ProduitsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/produits/': {
+      id: '/produits/'
+      path: '/'
+      fullPath: '/produits/'
+      preLoaderRoute: typeof ProduitsIndexRouteImport
+      parentRoute: typeof ProduitsRoute
+    }
+    '/produits/$categorie': {
+      id: '/produits/$categorie'
+      path: '/$categorie'
+      fullPath: '/produits/$categorie'
+      preLoaderRoute: typeof ProduitsCategorieRouteImport
+      parentRoute: typeof ProduitsRoute
+    }
+    '/produits/$categorie/': {
+      id: '/produits/$categorie/'
+      path: '/'
+      fullPath: '/produits/$categorie/'
+      preLoaderRoute: typeof ProduitsCategorieIndexRouteImport
+      parentRoute: typeof ProduitsCategorieRoute
+    }
+    '/produits/$categorie/$slug': {
+      id: '/produits/$categorie/$slug'
+      path: '/$slug'
+      fullPath: '/produits/$categorie/$slug'
+      preLoaderRoute: typeof ProduitsCategorieSlugRouteImport
+      parentRoute: typeof ProduitsCategorieRoute
+    }
   }
 }
 
+interface ProduitsCategorieRouteChildren {
+  ProduitsCategorieSlugRoute: typeof ProduitsCategorieSlugRoute
+  ProduitsCategorieIndexRoute: typeof ProduitsCategorieIndexRoute
+}
+
+const ProduitsCategorieRouteChildren: ProduitsCategorieRouteChildren = {
+  ProduitsCategorieSlugRoute: ProduitsCategorieSlugRoute,
+  ProduitsCategorieIndexRoute: ProduitsCategorieIndexRoute,
+}
+
+const ProduitsCategorieRouteWithChildren =
+  ProduitsCategorieRoute._addFileChildren(ProduitsCategorieRouteChildren)
+
+interface ProduitsRouteChildren {
+  ProduitsCategorieRoute: typeof ProduitsCategorieRouteWithChildren
+  ProduitsIndexRoute: typeof ProduitsIndexRoute
+}
+
+const ProduitsRouteChildren: ProduitsRouteChildren = {
+  ProduitsCategorieRoute: ProduitsCategorieRouteWithChildren,
+  ProduitsIndexRoute: ProduitsIndexRoute,
+}
+
+const ProduitsRouteWithChildren = ProduitsRoute._addFileChildren(
+  ProduitsRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ContactRoute: ContactRoute,
+  EntrepriseRoute: EntrepriseRoute,
+  GalerieRoute: GalerieRoute,
+  ProduitsRoute: ProduitsRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

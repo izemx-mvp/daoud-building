@@ -33,7 +33,7 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
       onPointerLeave={resetTilt}
       style={{ rotateX, rotateY, transformPerspective: 900 }}
       initial={reduced ? false : { opacity: 0, y: 18 }}
-      whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
+      {...(reduced ? {} : { whileInView: { opacity: 1, y: 0 } })}
       viewport={{ once: true, amount: 0.1 }}
       transition={{ duration: 0.45, delay: Math.min(index % 4, 3) * 0.06 }}
     >
