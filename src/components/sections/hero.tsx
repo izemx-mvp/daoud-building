@@ -5,6 +5,7 @@ import { Link } from "@tanstack/react-router";
 
 import { Eyebrow } from "@/components/brand/block-stack";
 import { SwooshWord } from "@/components/brand/swoosh";
+import { site } from "@/config/site";
 import {
   ClipReveal,
   EASE_OUT,
@@ -20,8 +21,8 @@ import { HeroWall } from "@/components/sections/hero-wall";
 import { HeroBlocks3D } from "@/components/three/lazy";
 import { photos } from "@/data/photos";
 
-/** Sidi Bibi (commune), 30°14′N 9°32′W. */
-export const SITE_COORDINATES = "30°14′N 9°32′W";
+/** Exact Daoud Building location (Google Maps place). */
+export const SITE_COORDINATES = site.coordinatesLabel;
 
 const rise = (delay: number) => ({
   initial: { opacity: 0, y: 22 },

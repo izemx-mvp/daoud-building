@@ -450,14 +450,30 @@ function SiteFooter() {
           <p>{site.address}</p>
         </div>
       </div>
+      <div className="footer-wordmark container-wide" aria-hidden="true">
+        <svg viewBox="0 0 1000 124" preserveAspectRatio="xMidYMid meet" focusable="false">
+          <defs>
+            <linearGradient id="footer-wordmark-fill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="white" stopOpacity="0.12" />
+              <stop offset="100%" stopColor="white" stopOpacity="0.01" />
+            </linearGradient>
+          </defs>
+          <text
+            x="500"
+            y="108"
+            textAnchor="middle"
+            textLength="996"
+            lengthAdjust="spacingAndGlyphs"
+          >
+            DAOUD BUILDING
+          </text>
+        </svg>
+      </div>
       <div className="footer-bottom container-wide">
         <span>© 2026 Daoud Building. Tous droits réservés.</span>
-        <span className="mono footer-coords">30°14′N 9°32′W · Sidi Bibi</span>
+        <span className="mono footer-coords">{site.coordinatesLabel} · Sidi Bibi</span>
         <span>Réalisé par IZEMX</span>
       </div>
-      <p className="footer-wordmark" aria-hidden="true">
-        DAOUD BUILDING
-      </p>
     </footer>
   );
 }
@@ -559,7 +575,7 @@ function FloatingActions() {
 export function SiteLoader() {
   return (
     <div className="site-loader" aria-hidden="true">
-      <span className="site-loader-coords mono">30°14′N 9°32′W</span>
+      <span className="site-loader-coords mono">{site.coordinatesLabel}</span>
       <svg viewBox="0 0 82 70" className="site-loader-mark">
         {STACK_BLOCKS.map((block, index) => (
           <rect
