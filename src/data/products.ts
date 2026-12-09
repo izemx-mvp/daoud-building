@@ -7,6 +7,12 @@ export const productCategories = [
     description:
       "Des blocs pour vos murs, disponibles en plusieurs épaisseurs selon votre ouvrage.",
     application: "Murs et cloisons",
+    uses: ["Murs", "Cloisons"],
+    usageNotes: [
+      "Choisissez l’épaisseur de l’agglo en fonction de l’ouvrage\u00a0: cloison, mur de séparation ou mur de façade.",
+      "Les agglos se posent à joints décalés, rang par rang, pour une maçonnerie régulière.",
+      "Notre équipe vous oriente vers le format adapté à votre chantier.",
+    ],
     index: "01",
   },
   {
@@ -14,9 +20,14 @@ export const productCategories = [
     label: "Hourdis",
     singular: "Hourdis",
     title: "Hourdis béton",
-    description:
-      "Des éléments de remplissage pour la réalisation de vos planchers.",
+    description: "Des éléments de remplissage pour la réalisation de vos planchers.",
     application: "Planchers",
+    uses: ["Planchers"],
+    usageNotes: [
+      "Les hourdis s’utilisent comme éléments de remplissage entre les poutrelles des planchers.",
+      "La hauteur de l’hourdis se choisit selon la conception du plancher prévue pour l’ouvrage.",
+      "Notre équipe vous accompagne pour identifier la référence adaptée.",
+    ],
     index: "02",
   },
   {
@@ -24,9 +35,14 @@ export const productCategories = [
     label: "Bordures",
     singular: "Bordure",
     title: "Bordures béton",
-    description:
-      "Des bordures pour organiser et délimiter les aménagements extérieurs.",
+    description: "Des bordures pour organiser et délimiter les aménagements extérieurs.",
     application: "Voirie et aménagements",
+    uses: ["Voirie", "Aménagements extérieurs"],
+    usageNotes: [
+      "Les bordures délimitent chaussées, trottoirs, parkings et espaces aménagés.",
+      "Deux profils sont proposés\u00a0: la T2 et la T3.",
+      "Notre équipe vous aide à choisir le profil selon votre aménagement.",
+    ],
     index: "03",
   },
   {
@@ -34,9 +50,14 @@ export const productCategories = [
     label: "Pavés",
     singular: "Pavé",
     title: "Pavés béton",
-    description:
-      "Des pavés pour les cours, parkings et allées, en plusieurs formats.",
+    description: "Des pavés pour les cours, parkings et allées, en plusieurs formats.",
     application: "Cours, parkings et allées",
+    uses: ["Cours", "Parkings", "Allées"],
+    usageNotes: [
+      "Trois formats de pavés\u00a0: Uni, Holanda et Behaton, chacun avec son motif de pose.",
+      "Chaque format existe en 6 cm ou 8 cm d’épaisseur, à choisir selon l’usage de la surface.",
+      "Notre équipe vous conseille sur le format et l’épaisseur adaptés à votre projet.",
+    ],
     index: "04",
   },
 ] as const;
@@ -147,8 +168,7 @@ export const products: Product[] = [
   },
 ];
 
-export const getCategory = (id: string) =>
-  productCategories.find((category) => category.id === id);
+export const getCategory = (id: string) => productCategories.find((category) => category.id === id);
 
 export const getProduct = (slug: string) => products.find((product) => product.slug === slug);
 

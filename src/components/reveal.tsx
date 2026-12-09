@@ -1,6 +1,10 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 
+/**
+ * Fade + rise on view. The same props render on the server and the client; with
+ * prefers-reduced-motion, <MotionConfig reducedMotion="user"> skips the movement and keeps the fade.
+ */
 export function Reveal({
   children,
   className,
@@ -10,13 +14,11 @@ export function Reveal({
   className?: string;
   delay?: number;
 }) {
-  const reduceMotion = useReducedMotion();
-
   return (
     <motion.div
       className={className ?? ""}
-      initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-      {...(reduceMotion ? {} : { whileInView: { opacity: 1, y: 0 } })}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.14 }}
       transition={{ duration: 0.55, delay, ease: [0.2, 0.7, 0.2, 1] }}
     >

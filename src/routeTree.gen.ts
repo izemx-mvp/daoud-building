@@ -10,18 +10,24 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ActivitesRouteImport } from './routes/activites'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EntrepriseRouteImport } from './routes/entreprise'
 import { Route as GalerieRouteImport } from './routes/galerie'
-import { Route as ProduitsRouteImport } from './routes/produits'
+import { Route as ProductionIndexRouteImport } from './routes/production.index'
+import { Route as ProductionCategorieRouteImport } from './routes/production.$categorie'
 import { Route as ProduitsIndexRouteImport } from './routes/produits.index'
-import { Route as ProduitsCategorieRouteImport } from './routes/produits.$categorie'
 import { Route as ProduitsCategorieIndexRouteImport } from './routes/produits.$categorie.index'
 import { Route as ProduitsCategorieSlugRouteImport } from './routes/produits.$categorie.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ActivitesRoute = ActivitesRouteImport.update({
+  id: '/activites',
+  path: '/activites',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -39,48 +45,52 @@ const GalerieRoute = GalerieRouteImport.update({
   path: '/galerie',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProduitsRoute = ProduitsRouteImport.update({
-  id: '/produits',
-  path: '/produits',
+const ProductionIndexRoute = ProductionIndexRouteImport.update({
+  id: '/production/',
+  path: '/production/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductionCategorieRoute = ProductionCategorieRouteImport.update({
+  id: '/production/$categorie',
+  path: '/production/$categorie',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProduitsIndexRoute = ProduitsIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => ProduitsRoute,
-} as any)
-const ProduitsCategorieRoute = ProduitsCategorieRouteImport.update({
-  id: '/$categorie',
-  path: '/$categorie',
-  getParentRoute: () => ProduitsRoute,
+  id: '/produits/',
+  path: '/produits/',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ProduitsCategorieIndexRoute = ProduitsCategorieIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => ProduitsCategorieRoute,
+  id: '/produits/$categorie/',
+  path: '/produits/$categorie/',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ProduitsCategorieSlugRoute = ProduitsCategorieSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => ProduitsCategorieRoute,
+  id: '/produits/$categorie/$slug',
+  path: '/produits/$categorie/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/activites': typeof ActivitesRoute
   '/contact': typeof ContactRoute
   '/entreprise': typeof EntrepriseRoute
   '/galerie': typeof GalerieRoute
-  '/produits': typeof ProduitsRouteWithChildren
-  '/produits/$categorie': typeof ProduitsCategorieRouteWithChildren
+  '/production/$categorie': typeof ProductionCategorieRoute
+  '/production/': typeof ProductionIndexRoute
   '/produits/': typeof ProduitsIndexRoute
   '/produits/$categorie/$slug': typeof ProduitsCategorieSlugRoute
   '/produits/$categorie/': typeof ProduitsCategorieIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/activites': typeof ActivitesRoute
   '/contact': typeof ContactRoute
   '/entreprise': typeof EntrepriseRoute
   '/galerie': typeof GalerieRoute
+  '/production/$categorie': typeof ProductionCategorieRoute
+  '/production': typeof ProductionIndexRoute
   '/produits': typeof ProduitsIndexRoute
   '/produits/$categorie/$slug': typeof ProduitsCategorieSlugRoute
   '/produits/$categorie': typeof ProduitsCategorieIndexRoute
@@ -88,11 +98,12 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/activites': typeof ActivitesRoute
   '/contact': typeof ContactRoute
   '/entreprise': typeof EntrepriseRoute
   '/galerie': typeof GalerieRoute
-  '/produits': typeof ProduitsRouteWithChildren
-  '/produits/$categorie': typeof ProduitsCategorieRouteWithChildren
+  '/production/$categorie': typeof ProductionCategorieRoute
+  '/production/': typeof ProductionIndexRoute
   '/produits/': typeof ProduitsIndexRoute
   '/produits/$categorie/$slug': typeof ProduitsCategorieSlugRoute
   '/produits/$categorie/': typeof ProduitsCategorieIndexRoute
@@ -101,31 +112,36 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/activites'
     | '/contact'
     | '/entreprise'
     | '/galerie'
-    | '/produits'
-    | '/produits/$categorie'
+    | '/production/$categorie'
+    | '/production/'
     | '/produits/'
     | '/produits/$categorie/$slug'
     | '/produits/$categorie/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/activites'
     | '/contact'
     | '/entreprise'
     | '/galerie'
+    | '/production/$categorie'
+    | '/production'
     | '/produits'
     | '/produits/$categorie/$slug'
     | '/produits/$categorie'
   id:
     | '__root__'
     | '/'
+    | '/activites'
     | '/contact'
     | '/entreprise'
     | '/galerie'
-    | '/produits'
-    | '/produits/$categorie'
+    | '/production/$categorie'
+    | '/production/'
     | '/produits/'
     | '/produits/$categorie/$slug'
     | '/produits/$categorie/'
@@ -133,10 +149,15 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ActivitesRoute: typeof ActivitesRoute
   ContactRoute: typeof ContactRoute
   EntrepriseRoute: typeof EntrepriseRoute
   GalerieRoute: typeof GalerieRoute
-  ProduitsRoute: typeof ProduitsRouteWithChildren
+  ProductionCategorieRoute: typeof ProductionCategorieRoute
+  ProductionIndexRoute: typeof ProductionIndexRoute
+  ProduitsIndexRoute: typeof ProduitsIndexRoute
+  ProduitsCategorieSlugRoute: typeof ProduitsCategorieSlugRoute
+  ProduitsCategorieIndexRoute: typeof ProduitsCategorieIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -146,6 +167,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/activites': {
+      id: '/activites'
+      path: '/activites'
+      fullPath: '/activites'
+      preLoaderRoute: typeof ActivitesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -169,77 +197,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GalerieRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/produits': {
-      id: '/produits'
-      path: '/produits'
-      fullPath: '/produits'
-      preLoaderRoute: typeof ProduitsRouteImport
+    '/production/': {
+      id: '/production/'
+      path: '/production'
+      fullPath: '/production/'
+      preLoaderRoute: typeof ProductionIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/production/$categorie': {
+      id: '/production/$categorie'
+      path: '/production/$categorie'
+      fullPath: '/production/$categorie'
+      preLoaderRoute: typeof ProductionCategorieRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/produits/': {
       id: '/produits/'
-      path: '/'
+      path: '/produits'
       fullPath: '/produits/'
       preLoaderRoute: typeof ProduitsIndexRouteImport
-      parentRoute: typeof ProduitsRoute
-    }
-    '/produits/$categorie': {
-      id: '/produits/$categorie'
-      path: '/$categorie'
-      fullPath: '/produits/$categorie'
-      preLoaderRoute: typeof ProduitsCategorieRouteImport
-      parentRoute: typeof ProduitsRoute
+      parentRoute: typeof rootRouteImport
     }
     '/produits/$categorie/': {
       id: '/produits/$categorie/'
-      path: '/'
+      path: '/produits/$categorie'
       fullPath: '/produits/$categorie/'
       preLoaderRoute: typeof ProduitsCategorieIndexRouteImport
-      parentRoute: typeof ProduitsCategorieRoute
+      parentRoute: typeof rootRouteImport
     }
     '/produits/$categorie/$slug': {
       id: '/produits/$categorie/$slug'
-      path: '/$slug'
+      path: '/produits/$categorie/$slug'
       fullPath: '/produits/$categorie/$slug'
       preLoaderRoute: typeof ProduitsCategorieSlugRouteImport
-      parentRoute: typeof ProduitsCategorieRoute
+      parentRoute: typeof rootRouteImport
     }
   }
 }
 
-interface ProduitsCategorieRouteChildren {
-  ProduitsCategorieSlugRoute: typeof ProduitsCategorieSlugRoute
-  ProduitsCategorieIndexRoute: typeof ProduitsCategorieIndexRoute
-}
-
-const ProduitsCategorieRouteChildren: ProduitsCategorieRouteChildren = {
-  ProduitsCategorieSlugRoute: ProduitsCategorieSlugRoute,
-  ProduitsCategorieIndexRoute: ProduitsCategorieIndexRoute,
-}
-
-const ProduitsCategorieRouteWithChildren =
-  ProduitsCategorieRoute._addFileChildren(ProduitsCategorieRouteChildren)
-
-interface ProduitsRouteChildren {
-  ProduitsCategorieRoute: typeof ProduitsCategorieRouteWithChildren
-  ProduitsIndexRoute: typeof ProduitsIndexRoute
-}
-
-const ProduitsRouteChildren: ProduitsRouteChildren = {
-  ProduitsCategorieRoute: ProduitsCategorieRouteWithChildren,
-  ProduitsIndexRoute: ProduitsIndexRoute,
-}
-
-const ProduitsRouteWithChildren = ProduitsRoute._addFileChildren(
-  ProduitsRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ActivitesRoute: ActivitesRoute,
   ContactRoute: ContactRoute,
   EntrepriseRoute: EntrepriseRoute,
   GalerieRoute: GalerieRoute,
-  ProduitsRoute: ProduitsRouteWithChildren,
+  ProductionCategorieRoute: ProductionCategorieRoute,
+  ProductionIndexRoute: ProductionIndexRoute,
+  ProduitsIndexRoute: ProduitsIndexRoute,
+  ProduitsCategorieSlugRoute: ProduitsCategorieSlugRoute,
+  ProduitsCategorieIndexRoute: ProduitsCategorieIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
